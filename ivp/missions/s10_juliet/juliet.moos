@@ -1,11 +1,12 @@
 //-------------------------------------------------
 // NAME: M. Benjamin, MIT CSAIL
 // FILE: juliet.moos
+// Modified: Timeo Williams, 2026-12-03, use V22 apps and show dive telemetry.
 //-------------------------------------------------
 
 ServerHost = localhost
 ServerPort = 9000
-Community  = henry
+Community  = juliet
 
 MOOSTimeWarp = 1
 
@@ -19,9 +20,9 @@ ProcessConfig = ANTLER
   MSBetweenLaunches = 200
 
   Run = MOOSDB          @ NewConsole = false
-  Run = uSimMarine      @ NewConsole = false
+  Run = uSimMarineV22   @ NewConsole = false
   Run = pNodeReporter   @ NewConsole = false
-  Run = pMarinePID      @ NewConsole = false
+  Run = pMarinePIDV22   @ NewConsole = false
   Run = pMarineViewer   @ NewConsole = false
   Run = pHelmIvP        @ NewConsole = false
   Run = pLogger         @ NewConsole = false
@@ -63,9 +64,9 @@ ProcessConfig = pLogger
 }
 
 //------------------------------------------
-// uSimMarine config block
+// uSimMarineV22 config block
 
-ProcessConfig = uSimMarine
+ProcessConfig = uSimMarineV22
 {
   AppTick	= 10
   CommsTick	= 10
@@ -73,6 +74,7 @@ ProcessConfig = uSimMarine
   start_x       = 0
   start_y       = 0
   start_speed   = 0
+  start_depth   = 0
   start_heading = 180
 
   buoyancy_rate    = 0.025
@@ -100,15 +102,15 @@ ProcessConfig = pHelmIvP
 }
 
 //------------------------------------------
-// pMarinePID config block
+// pMarinePIDV22 config block
 
-ProcessConfig = pMarinePID
+ProcessConfig = pMarinePIDV22
 {
   AppTick    = 20
   CommsTick  = 20
 
   verbose       = true
-  DEPTH_CONTROL = true
+  depth_control = true
 
   // Yaw PID controller
   yaw_pid_kp		 = 0.5
@@ -158,6 +160,7 @@ ProcessConfig = pMarineViewer
   set_pan_y            = -280
   zoom                 = 0.65
   vehicle_shape_scale  = 1.35
+  vehicles_name_mode   = names+depth
   hash_delta           = 50
   hash_shade           = 0.4
   hash_viewable        = true
@@ -168,17 +171,16 @@ ProcessConfig = pMarineViewer
 
   left_context[survey-point] = SURVEY = true
 
-  scope = SURVEY_UPDATES
-  scope = MVIEWER_LCLICK
-  scope = GPS_UPDATE_RECEIVED
-  scope = TIME_AT_SURFACE
+  scope = NAV_DEPTH
+  scope = DESIRED_DEPTH
+  scope = GTD_DEPTH_ACHIEVED
+  scope = IVPHELM_ALLSTOP
 
   action = UP_LOITER="speed=0"
   action = UP_LOITER="speed=1.2"
 
-  button_one   = DEPLOY # DEPLOY=true # MOOS_MANUAL_OVERRIDE=false
-  button_two   = MOOS_MANUAL_OVERRIDE=false # RETURN=false
-  button_two   = RETURN # RETURN=true
+  button_one   = DEPLOY # DEPLOY=true # RETURN=false # MOOS_MANUAL_OVERRIDE=false
+  button_two   = RETURN # GOTO_DEPTH=false # RETURN=true
   button_three = GTDEPTH-true # GOTO_DEPTH=true
   button_four  = GTDEPTH-false # GOTO_DEPTH=false
 }
@@ -190,7 +192,7 @@ ProcessConfig = pNodeReporter
 {
   AppTick	= 2
   CommsTick	= 2
-  vessel_type   = UUV
+  platform_type = uuv
 }
 
 //------------------------------------------
