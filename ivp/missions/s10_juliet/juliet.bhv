@@ -1,4 +1,5 @@
 //--------    FILE: juliet.bhv   -------------
+// Modified: Timeo Williams, 2026-12-03, hold depth through profile completion and return.
 
 initialize   DEPLOY   = false
 initialize   RETURN   = false
@@ -48,7 +49,7 @@ Behavior = BHV_Waypoint
   condition  = MODE == RETURNING
   updates    = UPDATES_RETURN
   perpetual  = true
-  endflag    = RETURNING = false
+  endflag    = RETURN = false
   endflag    = DEPLOY = false
 
        speed = 2.0
@@ -77,10 +78,10 @@ Behavior = BHV_GoToDepth
 Behavior = BHV_ConstantDepth
 {
   name      = bhv_const_depth
-  pwt       = 100
+  pwt       = 1
   duration  = no-time-limit
-  condition = MODE==LOITERING
-  condition = GOTO_DEPTH != true
+  // Keep a depth objective when the profile ends. GoToDepth takes priority while running.
+  condition = (MODE == LOITERING) or (MODE == RETURNING)
   updates   = DEPTH_VALUE
 
         depth = 50
